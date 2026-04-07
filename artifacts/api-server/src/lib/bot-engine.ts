@@ -829,10 +829,16 @@ class SwapBot {
           }
         }
 
-        // Random delay between swaps
-        const swapDelay = 5000 + Math.random() * 10000;
-        this.log("INFO", `Jeda ${(swapDelay / 1000).toFixed(1)}s sebelum swap berikutnya...`);
-        await sleep(swapDelay);
+        // Wait for the configured poll interval before next swap
+        const intervalMs = cfg.pollInterval * 1000;
+        const intervalLabel =
+          cfg.pollInterval >= 3600
+            ? `${(cfg.pollInterval / 3600).toFixed(1)} jam`
+            : cfg.pollInterval >= 60
+            ? `${Math.floor(cfg.pollInterval / 60)} menit ${cfg.pollInterval % 60}s`
+            : `${cfg.pollInterval} detik`;
+        this.log("INFO", `Menunggu ${intervalLabel} sebelum swap berikutnya...`);
+        await sleep(intervalMs);
       } catch (e: unknown) {
         this.log("ERROR", `Error loop: ${e instanceof Error ? e.message : String(e)}`);
         await sleep(10000);
