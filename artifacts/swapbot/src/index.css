@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+
+  --color-log-success: hsl(var(--log-success));
+  --color-log-error: hsl(var(--log-error));
+  --color-log-warning: hsl(var(--log-warning));
+  --color-log-info: hsl(var(--log-info));
+  --color-log-swap: hsl(var(--log-swap));
+  --color-log-recap: hsl(var(--log-recap));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root, .dark {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+
+  --opaque-button-border-intensity: 9;
+
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  /* Hacker dark theme - zinc/cyan */
+  --background: 240 10% 4%; /* zinc-950 */
+  --foreground: 240 5% 96%; /* zinc-100 */
+
+  --border: 240 4% 16%; /* zinc-800 */
+  --input: 240 4% 16%;
+  --ring: 188 86% 53%; /* cyan-400 */
+
+  --card: 240 4% 10%; /* zinc-900 */
+  --card-foreground: 240 5% 96%;
+  --card-border: 240 4% 16%;
+
+  --popover: 240 4% 10%;
+  --popover-foreground: 240 5% 96%;
+  --popover-border: 240 4% 16%;
+
+  --primary: 188 86% 53%; /* cyan-400 */
+  --primary-foreground: 240 10% 4%; /* zinc-950 */
+
+  --secondary: 240 4% 16%; /* zinc-800 */
+  --secondary-foreground: 240 5% 96%;
+
+  --muted: 240 4% 16%; /* zinc-800 */
+  --muted-foreground: 240 5% 65%; /* zinc-400 */
+
+  --accent: 188 78% 18%; /* cyan-900 */
+  --accent-foreground: 188 86% 53%; /* cyan-400 */
+
+  --destructive: 0 84% 60%; /* red-500 */
+  --destructive-foreground: 0 0% 98%;
+
+  --success: 158 64% 52%; /* emerald-400 */
+  --success-foreground: 240 10% 4%;
+
+  --warning: 45 93% 47%; /* yellow-400 */
+  --warning-foreground: 240 10% 4%;
+
+  --info: 188 86% 53%; /* cyan-400 */
+  --info-foreground: 240 10% 4%;
+
+  /* Log specific colors */
+  --log-success: 158 64% 52%; /* emerald-400 */
+  --log-error: 0 84% 60%; /* red-500 */
+  --log-warning: 45 93% 47%; /* yellow-400 */
+  --log-info: 188 86% 53%; /* cyan-400 */
+  --log-swap: 270 95% 75%; /* violet-400 */
+  --log-recap: 217 91% 60%; /* blue-400 */
+
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: 'JetBrains Mono', Menlo, monospace;
+  --radius: 0.375rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}

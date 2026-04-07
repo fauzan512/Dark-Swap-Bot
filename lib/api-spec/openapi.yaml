@@ -3,13 +3,21 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: SwapCC Bot API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: accounts
+    description: Bot account management
+  - name: config
+    description: Bot configuration
+  - name: bots
+    description: Bot control and status
+  - name: logs
+    description: Log streaming
 paths:
   /healthz:
     get:
@@ -24,6 +32,225 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /accounts:
+    get:
+      operationId: listAccounts
+      tags: [accounts]
+      summary: List all accounts
+      responses:
+        "200":
+          description: List of accounts
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [accounts]
+                properties:
+                  accounts:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Account"
+
+    post:
+      operationId: addAccount
+      tags: [accounts]
+      summary: Add a new account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddAccountBody"
+      responses:
+        "201":
+          description: Account added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /accounts/{id}:
+    delete:
+      operationId: deleteAccount
+      tags: [accounts]
+      summary: Delete an account
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Account deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /config:
+    get:
+      operationId: getConfig
+      tags: [config]
+      summary: Get bot configuration
+      responses:
+        "200":
+          description: Current config
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BotConfig"
+
+    put:
+      operationId: updateConfig
+      tags: [config]
+      summary: Update bot configuration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BotConfig"
+      responses:
+        "200":
+          description: Config updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BotConfig"
+
+  /bots:
+    get:
+      operationId: listBots
+      tags: [bots]
+      summary: List all bot statuses
+      responses:
+        "200":
+          description: List of bot statuses
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [bots]
+                properties:
+                  bots:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/BotStatus"
+
+  /bots/{accountId}/start:
+    post:
+      operationId: startBot
+      tags: [bots]
+      summary: Start bot for an account
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Bot started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /bots/{accountId}/stop:
+    post:
+      operationId: stopBot
+      tags: [bots]
+      summary: Stop bot for an account
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Bot stopped
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /bots/{accountId}/status:
+    get:
+      operationId: getBotStatus
+      tags: [bots]
+      summary: Get status of a specific bot
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Bot status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BotStatus"
+
+  /logs:
+    get:
+      operationId: getLogs
+      tags: [logs]
+      summary: Get recent log entries
+      parameters:
+        - name: accountId
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 100
+      responses:
+        "200":
+          description: Log entries
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [logs]
+                properties:
+                  logs:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/LogEntry"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +261,112 @@ components:
       required:
         - status
 
+    Account:
+      type: object
+      required: [id, label, createdAt]
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    AddAccountBody:
+      type: object
+      required: [mnemonic]
+      properties:
+        mnemonic:
+          type: string
+        label:
+          type: string
+
+    BotConfig:
+      type: object
+      required: [minSwapCc, minSwapUsdc, swapAmountCc, swapAmountUsdc, pollInterval]
+      properties:
+        minSwapCc:
+          type: number
+          description: Minimum CC balance to trigger swap
+        minSwapUsdc:
+          type: number
+          description: Minimum USDC balance to trigger swap
+        swapAmountCc:
+          type: number
+          description: Amount of CC to swap each time
+        swapAmountUsdc:
+          type: number
+          description: Amount of USDC to swap each time
+        pollInterval:
+          type: integer
+          description: Interval in seconds between swap cycles
+
+    BotStatus:
+      type: object
+      required: [accountId, label, running, swapSuccessCount, swapFailCount, totalVolume, hourlyVolume, lastBalance]
+      properties:
+        accountId:
+          type: string
+        label:
+          type: string
+        running:
+          type: boolean
+        partyId:
+          type: string
+          nullable: true
+        swapSuccessCount:
+          type: integer
+        swapFailCount:
+          type: integer
+        totalVolume:
+          type: number
+        hourlyVolume:
+          type: number
+        lastBalance:
+          $ref: "#/components/schemas/Balance"
+        lastActivity:
+          type: string
+          nullable: true
+
+    Balance:
+      type: object
+      required: [usdc, cc]
+      properties:
+        usdc:
+          type: number
+        cc:
+          type: number
+
+    LogEntry:
+      type: object
+      required: [id, timestamp, level, message, accountId]
+      properties:
+        id:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        level:
+          type: string
+          enum: [INFO, SUCCESS, ERROR, WARNING, SWAP, RECAP]
+        message:
+          type: string
+        accountId:
+          type: string
+
+    SuccessResponse:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
