@@ -39,6 +39,18 @@ export interface LogEntry {
   level: "INFO" | "SUCCESS" | "ERROR" | "WARNING" | "SWAP" | "RECAP";
   message: string;
   accountId: string;
+  sessionId: string;
+}
+
+export interface LogSession {
+  id: string;
+  accountId: string;
+  cycleNumber: number;
+  label: string;
+  startTime: string;
+  endTime: string | null;
+  status: "running" | "completed" | "failed";
+  logs: LogEntry[];
 }
 
 // =========================================================================
