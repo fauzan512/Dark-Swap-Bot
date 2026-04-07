@@ -17,7 +17,7 @@ const formSchema = z.object({
   minSwapUsdc: z.coerce.number().min(0),
   swapAmountCc: z.coerce.number().min(0.0001),
   swapAmountUsdc: z.coerce.number().min(0.01),
-  pollInterval: z.coerce.number().min(1).max(60),
+  pollInterval: z.coerce.number().min(1).max(86400),
 });
 
 export default function ConfigEditor() {
@@ -169,9 +169,20 @@ export default function ConfigEditor() {
                       Poll Interval <span className="text-primary font-normal">Seconds</span>
                     </FormLabel>
                     <FormControl>
-                      <Input type="number" min="1" max="60" className="font-mono text-sm bg-background/50 rounded-sm" {...field} data-testid="input-poll-interval" />
+                      <Input type="number" min="1" max="86400" className="font-mono text-sm bg-background/50 rounded-sm" {...field} data-testid="input-poll-interval" />
                     </FormControl>
-                    <FormDescription className="text-[10px]">How often bots check for arbitrage opportunities.</FormDescription>
+                    <FormDescription className="text-[10px]">
+                      Jeda antar swap. Contoh: 3600 = 1 jam, 14400 = 4 jam, 86400 = 24 jam.
+                      {field.value > 0 && (
+                        <span className="ml-1 text-primary">
+                          ({field.value >= 3600
+                            ? `${(field.value / 3600).toFixed(1)} jam`
+                            : field.value >= 60
+                            ? `${Math.floor(field.value / 60)} menit ${field.value % 60}s`
+                            : `${field.value} detik`})
+                        </span>
+                      )}
+                    </FormDescription>
                     <FormMessage className="text-xs" />
                   </FormItem>
                 )}
